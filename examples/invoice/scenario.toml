@@ -1,0 +1,20 @@
+schema_version = 1
+id = "invoice-payment-demo"
+
+[intent]
+kind = "pay-invoice"
+invoice_id = "INV-2035-0042"
+customer_id = "CUS-1007"
+amount_cents = 12500
+idempotency_key = "INV-2035-0042:payment"
+
+[constraints]
+idempotent = true
+require_audit = true
+latency_budget_ms = 20
+allowed_capabilities = ["payment-write", "audit-write"]
+
+[evidence]
+acceptance_suite = "acceptance.toml"
+acceptance_sha256 = "09db98deca0601600bb9c158cc36f73234eef1087dc3a24d60541729f52b9c8a"
+require_self_tests = true
