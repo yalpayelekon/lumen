@@ -53,9 +53,47 @@ Read:
 
 ## Status
 
-Lumen is at the pre-language research stage. There is intentionally no parser,
-compiler, or syntax specification yet. The first milestone is to identify a
-problem and trust model compelling enough to justify a new programming model.
+Lumen is at the pre-language research stage. The repository now contains one
+working, deterministic vertical slice for an invoice-payment intent. It is not
+a parser, compiler, payment system, or syntax specification.
+
+## Run the experiment
+
+Requirements: Rust 1.97 or newer.
+
+The accepted candidate:
+
+```console
+cargo run -- verify examples/invoice/scenario.toml \
+  --candidate good \
+  --report good.report.json
+```
+
+The deceptive candidate passes both generator-owned self-tests, then fails the
+human-owned idempotency acceptance test:
+
+```console
+cargo run -- verify examples/invoice/scenario.toml \
+  --candidate deceptive \
+  --report deceptive.report.json
+```
+
+Exit codes are `0` for accepted evidence, `1` for a verification refusal, and
+`2` for invalid configuration or infrastructure failure. Reports are emitted
+as stable JSON while a concise summary is printed to the terminal.
+
+The TOML files are a temporary structured intermediate representation. They do
+not commit the project to a future Lumen syntax. Candidate operations run only
+inside a deterministic, in-memory simulator; no model, network, real payment,
+or deployment integration exists.
+
+## Development checks
+
+```console
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test --all-targets
+```
 
 ## License
 

@@ -30,6 +30,17 @@ Design five small programs on paper before fixing syntax:
 For each example, record intent, constraints, evidence, generated decisions,
 failure behavior, and the human review surface.
 
+### First vertical slice
+
+The invoice-payment experiment is now executable through the Rust CLI. It uses
+a temporary TOML IR, deterministic fixture candidates, immutable acceptance
+suite digest pinning, capability checks, and separate self-test and acceptance
+evidence. The deceptive fixture demonstrates that generated self-tests cannot
+approve their own candidate.
+
+This implementation validates the trust-model shape; it does not yet satisfy
+the remaining four thought experiments or constitute the semantic kernel.
+
 ## Phase 2 — Minimal semantic kernel
 
 Define the smallest deterministic core capable of representing:

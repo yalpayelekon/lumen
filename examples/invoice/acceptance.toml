@@ -1,0 +1,13 @@
+schema_version = 1
+
+[[tests]]
+name = "payment matches the human-owned invoice intent"
+kind = "payment-matches-intent"
+
+[[tests]]
+name = "every payment attempt is auditable"
+kind = "audit-recorded"
+
+[[tests]]
+name = "retry cannot transfer money twice"
+kind = "retry-is-idempotent"
